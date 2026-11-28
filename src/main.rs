@@ -1,9 +1,11 @@
 mod difficulty;
 pub mod game;
 pub mod player;
+pub mod service;
 
 use crate::difficulty::{DifficultyLevel, difficulty_level_selection};
-use std::io;
+use crate::player::Player;
+use crate::service::{possibility_writing_amount, read_number};
 
 fn main() {
     let difficulty = start();
@@ -24,7 +26,11 @@ fn main() {
             4=>{
                 println!("Баланс: {}",player.balance)
             },
-            5=>{},
+            5=>{
+                if player.last_chance==true{
+                    println!("Нельзя иметь больше одного второго шанса")
+                }else { buy_second_chance(&mut player) }
+            },
             _=>{
                 println!("Такого варианта нет");
                 continue
@@ -32,25 +38,34 @@ fn main() {
         };
     }
 }
-fn read_number() -> isize {
-    loop {
-        let mut res = String::new();
-        let e = io::stdin().read_line(&mut res);
-        match e {
-            Ok(_) => {}
-            Err(_) => {
-                println!("Ошибка чтения строки");
-                continue;
+
+
+fn buy_second_chance(p:&mut Player){
+    let price=10000+p.balance/3;
+    println!("Второй шанс будет стоить {}", price);
+    loop{
+        println!("Подтверждаете покупку?\n1)Да\n2)Нет");
+        let choice = read_number();
+        match choice {
+            1 => {
+                match possibility_writing_amount(p, price) {
+                    true => {
+                        p.balance -= price;
+                        p.last_chance=true;
+                        println!("Второй шанс успешно куплен");
+                        break
+                    }
+                    false => {
+                        print!("Купить не получилось");
+                        break;
+                    }
+                }
+            }
+            2 => {break}
+            _ => {
+                println!("Нет такого выбора");
             }
         }
-        let num = match res.trim().parse() {
-            Ok(n) => n,
-            Err(_) => {
-                println!("Это не число");
-                continue;
-            }
-        };
-        break num;
     }
 }
 

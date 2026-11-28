@@ -1,6 +1,6 @@
 use rand;
 use crate::player::Player;
-use crate::read_number;
+use crate::service::read_number;
 
 pub fn coin (p:& mut Player){
     println!("Правила: вы выбираете орел или решка. Если угадываете, то забираете в 2 раза больше, если нет то теряете.");
