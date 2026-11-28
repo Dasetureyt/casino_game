@@ -18,7 +18,7 @@ impl DifficultyLevel {
         println!("Начальная сумма: {}", self.opening_balance);
         println!(
             "Есть ли \"последний шанс\": {}. Если он есть, то при наличии отрицательного баланса можно будет сыграть один раз.
-Если выиграешь, то баланс станет начальным, если проиграешь - конец игры! Только 1 раз за игру.",
+Если выиграешь, то баланс станет начальным, если проиграешь - конец игры!",
             match self.last_chance {
                 true => "да",
                 false => "нет",
@@ -47,7 +47,7 @@ mod types_difficulty_levels {
     };
 }
 
-pub fn difficulty_level_selection(num: u32) -> Result<DifficultyLevel, String> {
+pub fn difficulty_level_selection(num: isize) -> Result<DifficultyLevel, String> {
     match num {
         1 => Ok(types_difficulty_levels::EASY),
         2 => Ok(types_difficulty_levels::MID),
