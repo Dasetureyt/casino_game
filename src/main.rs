@@ -21,7 +21,9 @@ fn main() {
             1=>{
                 game::coin(&mut player)
             },
-            2=>{},
+            2=>{
+                game::roulette(&mut player)
+            },
             3=>{},
             4=>{
                 println!("Баланс: {}",player.balance)
