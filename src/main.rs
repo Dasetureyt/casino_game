@@ -19,13 +19,22 @@ fn main() {
 5) Купить второй шанс");
         match read_number() {
             1=>{
-                game::coin(&mut player)
+                match game::coin(&mut player,&difficulty) {
+                    None=>{},
+                    Some(_)=>break
+                }
             },
             2=>{
-                game::roulette(&mut player)
+                match game::roulette(&mut player,&difficulty){
+                    None=>{},
+                    Some(_)=>break
+                }
             },
             3=>{
-                game::slots(&mut player)
+                match game::slots(&mut player,&difficulty){
+                    None=>{},
+                    Some(_)=>break
+                }
             },
             4=>{
                 println!("Баланс: {}",player.balance)
@@ -41,6 +50,7 @@ fn main() {
             }
         };
     }
+    println!("Игра оконченна! Спасибо за то что поиграли в неё.")
 }
 
 
