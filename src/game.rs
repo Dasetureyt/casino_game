@@ -29,7 +29,7 @@ pub fn coin (p:& mut Player){
 pub fn roulette(p:&mut Player){
     println!("Правила: вы выбираете опцию, после чего либо теряете ставку или забираете ее с увелечением в зависимости от выбранной опции.");
     loop{
-        println!("Поставить на:\n1)Черное\n2)Красное\n3)Зеленое\n4)Определенную цифру\n5)Выйти из игры");
+        println!("Поставить на:\n1)Черное (x2)\n2)Красное (x2)\n3)Зеленое (x35)\n4)Определенную цифру (x35)\n5)Выйти из игры");
         let c=read_number();
         if c==5{
             break
@@ -83,6 +83,23 @@ pub fn roulette(p:&mut Player){
     }
 }
 
+pub fn slots(p:&mut Player){
+    println!("Правила: вы крутите слоты. Если выпало 3 одинаковые - x125, 2 одинаковые - x25");
+    loop{
+        println!("1) Играть\n2) Выйти из игры");
+        let choice = read_number();
+        if choice == 2 {break}
+        let amount = enter_amount(p);
+        if rand::random_range(1..=25)==1{
+            result(p,amount,25,true)
+        } else if rand::random_range(1..=125)==1 {
+            result(p,amount,125,true)
+        }else {
+            result(p,amount,125,false)
+        }
+    }
+
+}
 fn enter_amount(p:& mut Player)->isize{
     loop {
         println!("Ваша ставка: ");
@@ -105,6 +122,7 @@ fn enter_amount(p:& mut Player)->isize{
 
 }
 
+/// К балансу игрока p в зависимости от значения r либо прибавляет amount с множителем multiplier либо не прибавляет ничего
 fn result(p:&mut Player, amount:isize,multiplier:isize, r:bool){
     if r{
         p.balance+=amount*multiplier;
